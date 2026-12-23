@@ -168,6 +168,7 @@ function escapeHTML(text) {
    AJUDA
 ===================================================== */
 
+
 function help() {
 
     print("");
@@ -177,6 +178,7 @@ function help() {
     print("");
 
     print("SISTEMA");
+    print("------------------------------");
     print("  ajuda");
     print("  status");
     print("  sistema");
@@ -184,8 +186,10 @@ function help() {
     print("  varredura");
 
     print("");
+    print("");
 
     print("PESSOAL");
+    print("------------------------------");
     print("  pessoas");
     print("  isabelly");
     print("  romulo");
@@ -193,33 +197,41 @@ function help() {
     print("  diego");
 
     print("");
+    print("");
 
     print("ENTIDADES");
+    print("------------------------------");
     print("  uriel");
     print("  baraquiel");
 
     print("");
+    print("");
 
     print("ARQUIVOS");
+    print("------------------------------");
     print("  arquivos");
     print("  expedicao");
     print("  incidente");
     print("  primario");
 
     print("");
+    print("");
 
     print("EVENTOS");
+    print("------------------------------");
     print("  encontro");
     print("  camara");
 
     print("");
+    print("");
 
     print("OUTROS");
+    print("------------------------------");
     print("  limpar");
 
     print("");
-
 }
+
 
 
 /* =====================================================
