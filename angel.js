@@ -71,11 +71,50 @@ updateClock();
    SISTEMA DE TEXTO
 ===================================================== */
 
+
 function print(text = "", className = "") {
+
+    // Mensagens vazias continuam funcionando normalmente
+    if (!text.trim()) {
+
+        const line = document.createElement("div");
+        output.appendChild(line);
+
+        consoleElement.scrollTop =
+            consoleElement.scrollHeight;
+
+        return;
+    }
+
+    const lastLine = output.lastElementChild;
+
+    // Verifica se a última mensagem é igual à atual
+    if (
+        lastLine &&
+        lastLine.dataset.originalMessage === text &&
+        lastLine.dataset.messageClass === className
+    ) {
+
+        const count =
+            Number(lastLine.dataset.repeatCount || 1) + 1;
+
+        lastLine.dataset.repeatCount = count;
+
+        lastLine.textContent = `${text} (×${count})`;
+
+        consoleElement.scrollTop =
+            consoleElement.scrollHeight;
+
+        return;
+    }
 
     const line = document.createElement("div");
 
     line.textContent = text;
+
+    line.dataset.originalMessage = text;
+    line.dataset.messageClass = className;
+    line.dataset.repeatCount = 1;
 
     if (className) {
         line.classList.add(className);
@@ -85,7 +124,6 @@ function print(text = "", className = "") {
 
     consoleElement.scrollTop =
         consoleElement.scrollHeight;
-
 }
 
 
